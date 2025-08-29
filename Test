@@ -1,0 +1,70 @@
+--// Services
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+--// ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+--// Background
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1,0,1,0)
+bg.BackgroundColor3 = Color3.fromRGB(25,25,25)
+bg.Parent = screenGui
+
+--// "Script is Ready" label at top
+local readyLabel = Instance.new("TextLabel")
+readyLabel.Size = UDim2.new(1,0,0.1,0)
+readyLabel.Position = UDim2.new(0,0,0,0)
+readyLabel.Text = "Script is Ready"
+readyLabel.TextScaled = true
+readyLabel.TextColor3 = Color3.fromRGB(255,255,255)
+readyLabel.BackgroundTransparency = 1
+readyLabel.Font = Enum.Font.SourceSansBold
+readyLabel.Parent = bg
+
+--// Loading Text (middle)
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.new(1,0,0.1,0)
+textLabel.Position = UDim2.new(0,0,0.45,0)
+textLabel.Text = "Loading... 0%"
+textLabel.TextScaled = true
+textLabel.TextColor3 = Color3.fromRGB(255,255,255)
+textLabel.BackgroundTransparency = 1
+textLabel.Font = Enum.Font.SourceSansBold
+textLabel.Parent = bg
+
+--// Progress Bar Container
+local barContainer = Instance.new("Frame")
+barContainer.Size = UDim2.new(0.5,0,0.05,0)
+barContainer.Position = UDim2.new(0.25,0,0.55,0)
+barContainer.BackgroundColor3 = Color3.fromRGB(50,50,50)
+barContainer.BorderSizePixel = 0
+barContainer.Parent = bg
+
+--// Progress Bar Fill
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0,0,1,0)
+barFill.BackgroundColor3 = Color3.fromRGB(0,255,255) -- cyan color
+barFill.BorderSizePixel = 0
+barFill.Parent = barContainer
+
+--// Tween Service
+local TweenService = game:GetService("TweenService")
+
+-- Simulate loading progress
+for i = 1,100 do
+	task.wait(0.03) -- adjust speed of loading
+	barFill:TweenSize(UDim2.new(i/100,0,1,0),"Out","Quad",0.1,true)
+	textLabel.Text = "Loading... " .. i .. "%"
+end
+
+-- Fade out when finished
+local fadeTween = TweenService:Create(bg, TweenInfo.new(1), {BackgroundTransparency = 1})
+fadeTween:Play()
+fadeTween.Completed:Wait()
+
+screenGui:Destroy()
